@@ -1,0 +1,71 @@
+/* Guide landing page. Uses site.css and flight-theme.css tokens. */
+.g-hero {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  grid-template-areas: "intro panel" "cover panel";
+  grid-template-rows: auto 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); align-items: start;
+}
+.g-intro { grid-area: intro; }
+.g-panel {
+  grid-area: panel; padding: clamp(1.5rem, 3vw, 2rem); border-radius: 14px;
+  background: var(--fx-bg-2); border: 1px solid var(--fx-line-2);
+}
+.g-panel:focus, .g-panel [tabindex="-1"]:focus { outline: none; }
+.g-cover { grid-area: cover; width: min(240px, 60%); border: 1px solid var(--fx-line-2); border-radius: 6px; }
+
+.flight .g-title { font-size: 1.6rem; line-height: 1.15; letter-spacing: -.02em; }
+.g-note { font-size: var(--fs-sm); color: var(--fx-text-2); margin-top: .5rem; }
+.g-fine { font-size: var(--fs-xs); color: var(--fx-muted); }
+.g-panel .form__status:empty { display: none; }
+.flight .field input[aria-invalid="true"] { border-color: #F2A38F; }
+
+.g-check { display: flex; gap: .75rem; align-items: flex-start; font-size: var(--fs-sm); cursor: pointer; padding-block: .25rem; }
+.g-check input { flex: none; width: 22px; height: 22px; accent-color: var(--fx-gold); color-scheme: dark; }
+
+.g-questions { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--fx-line-2); gap: 1.5rem; }
+.g-questions fieldset { border: 0; display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; }
+.g-questions legend { font-size: var(--fs-sm); font-weight: 500; color: var(--fx-text); margin-bottom: .5rem; padding: 0; }
+.g-questions fieldset .field__error { flex-basis: 100%; }
+
+.g-choice { position: relative; cursor: pointer; }
+.g-choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.g-choice span {
+  display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem .9rem;
+  font-size: var(--fs-sm); color: var(--fx-text-2);
+  border: 1px solid var(--fx-line-2); border-radius: 10px; transition: border-color .15s ease, background-color .15s ease;
+}
+.g-choice span::before { content: ''; flex: none; width: 12px; height: 12px; border: 1.5px solid var(--fx-muted); border-radius: 50%; }
+.g-choice:hover span { border-color: var(--fx-muted); }
+.g-choice input:checked + span { border-color: var(--fx-gold); background: var(--fx-gold-soft); color: var(--fx-text); }
+.g-choice input:checked + span::before { border: 4px solid var(--fx-gold); }
+.g-choice input:focus-visible + span { outline: 2px solid var(--fx-gold); outline-offset: 2px; }
+
+.g-patterns { list-style: none; counter-reset: p; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(2rem, 6vw, 5rem); margin-top: 2rem; }
+.g-patterns li { counter-increment: p; display: grid; grid-template-columns: 2rem 1fr; padding-block: 1.1rem; border-top: 1px solid var(--fx-line); }
+.g-patterns li::before { content: counter(p); grid-row: span 2; font-family: var(--fx-display); color: var(--fx-gold); line-height: 1.5; }
+.g-patterns h3 { font-size: 1.1rem; }
+.g-patterns p { font-size: var(--fs-sm); margin-top: .25rem; }
+
+.g-author { display: grid; grid-template-columns: 200px 1fr; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+.g-author img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 20%; border-radius: 12px; }
+.flight .g-author h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+@media (max-width: 860px) {
+  .g-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "panel" "cover"; grid-template-rows: none; gap: 1.75rem; }
+  .flight main > .section:first-child { padding-top: 1.25rem; }
+  .g-intro .eyebrow { margin-bottom: .6rem; }
+  .g-intro .lead { font-size: 1rem; line-height: 1.55; margin-top: .75rem; }
+  .g-panel { padding: 1.25rem; }
+  .g-panel .form { gap: .9rem; }
+  .g-panel .g-questions { gap: 1.5rem; }
+  .g-cover { width: min(220px, 60%); margin-inline: auto; }
+  .g-patterns { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .g-questions fieldset { display: grid; grid-template-columns: 1fr 1fr; }
+  .g-questions fieldset .field__error { grid-column: 1 / -1; }
+  .g-choice span { height: 100%; }
+  .g-choice:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+  .g-author { grid-template-columns: 1fr; }
+  .g-author img { width: 140px; }
+}
+@media (prefers-reduced-motion: reduce) { .g-choice span { transition: none; } }
