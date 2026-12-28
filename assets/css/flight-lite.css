@@ -83,7 +83,7 @@ body.flight-lite .btn-secondary { color: var(--fx-text); border-color: var(--fx-
 
 @media print {
   body.flight-lite { background: #fff; color: #000; }
-  .fx-strip { display: none; }
+  .fx-strip, .wa-float { display: none; }
   body.flight-lite :is(h1, h2, h3, p, li, dd, strong) { color: #000; }
 }
 
@@ -97,3 +97,16 @@ body.flight-lite .author-bio p { font-size: 14px; line-height: 1.65; color: var(
 body.flight-lite .author-bio .author-bio__name { font-family: var(--fx-display); font-size: 16px; font-weight: 500; color: var(--fx-text); margin-bottom: 4px; }
 body.flight-lite .next-link { font-size: 14px; text-decoration: none; }
 body.flight-lite .next-link:hover { text-decoration: underline; }
+
+/* Floating WhatsApp button on blog posts. Shown on phones too, because these
+   pages have no bottom bar; the extra padding keeps it off the last links. */
+.wa-float {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40;
+  width: 54px; height: 54px; border-radius: 50%; background: #25D366;
+  display: grid; place-items: center; box-shadow: 0 10px 30px -10px rgba(0,0,0,.7);
+  transition: transform .18s ease;
+}
+.wa-float:hover { transform: scale(1.06); }
+.wa-float svg { width: 27px; height: 27px; fill: #fff; }
+body.flight-lite:has(.wa-float) { padding-bottom: 84px; }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }

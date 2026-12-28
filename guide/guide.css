@@ -69,3 +69,4 @@
   .g-author img { width: 140px; }
 }
 @media (prefers-reduced-motion: reduce) { .g-choice span { transition: none; } }
+.g-chat { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--fx-line); }
